@@ -9,13 +9,13 @@ export default function QuizGameCard({ question, order, number, total, attempts,
   return (
     <article className="quiz-game-card" aria-labelledby="quiz-question">
       <div className="quiz-card-topline">
-        <span className="quiz-question-number">Challenge {String(number).padStart(2, '0')} <span>/ {total}</span></span>
+        <span className="quiz-question-number">Question {number} <span>of {total}</span></span>
         <span className={`quiz-attempt-pill ${answered ? 'is-complete' : ''}`}>
           {answered ? <><Icon name="check" /> Completed</> : <>Attempt {attempts + 1} · {nextXp} XP available</>}
         </span>
       </div>
       <h2 id="quiz-question" ref={headingRef} tabIndex={-1}>{question.q}</h2>
-      <p className="quiz-card-hint">Choose the best answer. Every attempt is a chance to learn.</p>
+      <p className="quiz-card-hint">Choose the best answer.</p>
       <div className="quiz-answers" role="group" aria-labelledby="quiz-question">
         {order.map((option, position) => {
           const isCorrect = answered && option === question.correct;
@@ -26,7 +26,7 @@ export default function QuizGameCard({ question, order, number, total, attempts,
               data-feedback-phase={isWrong ? attempts % 2 : undefined} onClick={() => onChoose(option)}>
               <span className="quiz-answer-letter" aria-hidden="true">{String.fromCharCode(65 + position)}</span>
               <span className="quiz-answer-text">{question.a[option]}</span>
-              <span className="quiz-answer-mark" aria-hidden="true">{isCorrect ? <Icon name="check" /> : isWrong ? '×' : '↗'}</span>
+              <span className="quiz-answer-mark" aria-hidden="true">{isCorrect ? <Icon name="check" /> : isWrong ? '×' : ''}</span>
               {isCorrect && <span className="sr-only">Correct answer</span>}
               {isWrong && <span className="sr-only">Incorrect answer</span>}
             </button>

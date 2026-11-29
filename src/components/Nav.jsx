@@ -43,9 +43,10 @@ export default function Nav() {
   return (
     <nav aria-label="Main" ref={navRef}>
       <div className="navinner">
-        <div className="brand">
+        <a className="brand" href="#home" aria-label="Sprint Quest, go to Home"
+          onClick={(event) => { event.preventDefault(); choose('home'); }}>
           <span className="logo" aria-hidden="true"><Icon name="check" /></span> Sprint Quest
-        </div>
+        </a>
         <button
           type="button"
           ref={toggleRef}
