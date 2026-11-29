@@ -9,9 +9,10 @@ export default function Nav() {
   return (
     <nav aria-label="Main">
       <div className="navinner">
-        <div className="brand">
+        <a className="brand" href="#home" aria-label="Sprint Quest, go to Home"
+          onClick={(event) => { event.preventDefault(); go('home'); }}>
           <span className="logo" aria-hidden="true"><Icon name="check" /></span> Sprint Quest
-        </div>
+        </a>
         <div className="links">
           {Object.entries(NAV).map(([key, label]) => (
             <button key={key} onClick={() => go(key)} aria-current={key === current ? 'page' : undefined}>
