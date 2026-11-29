@@ -75,7 +75,7 @@ export default function Quiz() {
       <header className="quiz-hero">
         <span className="eyebrow">Mission 3</span>
         <h1 id="quiz-title" className="page-title">Quiz Challenge</h1>
-        <p className="sub">{QUESTIONS.length} questions on Scrum and gamification. Answer all of them correctly to earn the Quiz Master badge.</p>
+        <p className="sub">{QUESTIONS.length} questions on Scrum and gamification. Complete the quiz to earn the Quiz Master badge.</p>
       </header>
       <QuizProgress completed={d.quizCorrectCount} total={QUESTIONS.length} xp={d.quizXp} maxXp={d.quizMaxXp} totalXp={d.xp} />
       <div className="quiz-play-layout">
