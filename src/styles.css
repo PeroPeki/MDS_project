@@ -36,6 +36,10 @@
 
 * { box-sizing: border-box; }
 
+/* Keep elements reached with Tab (or a scroll) clear of the sticky nav (WCAG 2.4.11). */
+html { scroll-padding-top: 110px; }
+@media (max-width: 767px) { html { scroll-padding-top: 76px; } }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -135,7 +139,9 @@ nav {
   align-items: center;
   gap: 9px;
   color: var(--ink);
+  text-decoration: none;
 }
+.brand:hover .logo { transform: rotate(4deg); }
 .logo {
   display: grid;
   place-items: center;
@@ -146,6 +152,7 @@ nav {
   font-size: 15px;
   transform: rotate(-4deg);
   box-shadow: 1px 2px 0 rgba(0, 0, 0, .15);
+  transition: transform .15s;
 }
 
 .links {
@@ -174,6 +181,9 @@ nav {
   height: 8px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C 25 2, 55 7, 98 3' fill='none' stroke='%231f6b63' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
+
+/* Mobile menu toggle (SCRUM-37). Hidden from 768px up, where the full nav is shown. */
+.nav-toggle { display: none; }
 
 .xp-pill {
   display: inline-flex;
@@ -234,10 +244,58 @@ nav {
 .footer-sources { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 3px; }
 .reference-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .topic .risk-citation { margin-top: 14px; font-size: 14px; }
-.sources-page .references-list { max-width: 960px; margin: 28px 0 0; padding-left: 28px; }
-.sources-page .references-list li { padding: 18px 12px; border-bottom: 1px solid var(--line-strong); line-height: 1.8; }
-.sources-page .references-list li::marker { color: var(--muted); font-size: 14px; }
-.sources-page .references-list cite { font-style: italic; }
+
+/* ---------- Sources: one ruled sheet, numbers in the red margin ---------- */
+.sources-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.sources-count { display: flex; margin: 0; background: var(--note-yellow); transform: rotate(1.2deg); box-shadow: 2px 4px 0 rgba(0, 0, 0, .1); }
+.sources-count > div { padding: 12px 18px; }
+.sources-count > div + div { border-left: 1.5px dashed rgba(30, 31, 28, .25); }
+.sources-count dt { font-family: var(--hand); font-weight: 700; font-size: 15px; color: var(--ink); white-space: nowrap; }
+.sources-count dd { margin: 0; font-size: 28px; font-weight: 800; font-stretch: 88%; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sources-page .references-list {
+  counter-reset: ref;
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 8px 0;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 rgba(30, 31, 28, .9);
+  /* the red margin rule */
+  background-image: linear-gradient(90deg, transparent 63px, #e3a59b 63px, #e3a59b 65px, transparent 65px);
+}
+.sources-page .references-list li { counter-increment: ref; position: relative; padding: 18px 28px 18px 88px; }
+.sources-page .references-list li + li { border-top: 1px dashed var(--line-strong); }
+.sources-page .references-list li::before {
+  content: counter(ref);
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 64px;
+  text-align: center;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--marker-red);
+}
+.sources-page .reference-kind { display: block; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .2px; margin-bottom: 2px; }
+.sources-page .references-list .reference-link { color: var(--ink); text-decoration: none; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.sources-page .references-list .reference-link cite { font-style: normal; }
+.sources-page .references-list .reference-link:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sources-page .reference-arrow { display: inline-block; margin-left: 6px; color: var(--accent); font-weight: 400; transition: transform .15s; }
+.sources-page .reference-link:hover .reference-arrow { transform: translate(2px, -2px); }
+.sources-page .reference-meta { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.sources-page .reference-domain { display: inline-block; margin-left: 10px; padding: 0 6px; font-size: 13px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 600px) {
+  .sources-count { transform: none; width: 100%; }
+  .sources-count > div { flex: 1; padding: 10px 12px; }
+  .sources-count dd { font-size: 24px; }
+  .sources-page .references-list { background-image: linear-gradient(90deg, transparent 39px, #e3a59b 39px, #e3a59b 41px, transparent 41px); box-shadow: 3px 3px 0 rgba(30, 31, 28, .9); }
+  .sources-page .references-list li { padding: 16px 16px 16px 54px; }
+  .sources-page .references-list li::before { width: 40px; font-size: 19px; top: 15px; }
+  .sources-page .references-list .reference-link { font-size: 16px; }
+  .sources-page .reference-domain { display: table; margin: 6px 0 0; }
+}
 
 /* ---------- Typography & generic components ---------- */
 
@@ -772,10 +830,84 @@ h2.card-title { font-size: 22px; margin: 1em 0 .7em; }
 @media (max-width: 359px) {
   .level-pill { display: none; } /* level is still on the Home board and the Dashboard */
 }
-@media (pointer: coarse) {
+/* 44px touch targets on touch screens and on every narrow screen (SCRUM-37):
+   a 375px window with a mouse, or DevTools without touch emulation, needs them too. */
+@media (pointer: coarse), (max-width: 767px) {
   .button, .links button { min-height: 44px; }
   .back { min-height: 44px; margin-bottom: 12px; }
   .route-actions .button { padding: 0 4px; }
+  /* standalone source links in opened practice cards (not inline in a sentence) */
+  .practice-sources a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* ---------- Mobile navigation (SCRUM-37) ----------
+   One header row (brand, XP, level, menu button); the page links open below it
+   as full-width 48px rows. Comes after the 850px/530px nav rules so it wins. */
+@media (max-width: 767px) {
+  .navinner { flex-wrap: wrap; gap: 0 8px; min-height: 60px; padding: 8px 12px; }
+  .brand { order: 1; margin-right: auto; }
+  .xp-pill { order: 2; }
+  .level-pill { order: 3; }
+  .nav-toggle {
+    order: 4;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--ink);
+    border-radius: var(--r);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .nav-toggle[aria-expanded="true"] { background: var(--note-yellow); }
+  /* three bars that turn into an X when the menu is open */
+  .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after,
+  .nav-toggle-bars > span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 1px; }
+  .nav-toggle-bars { position: relative; background: none; }
+  .nav-toggle-bars::before, .nav-toggle-bars::after { content: ""; position: absolute; left: 0; transition: transform .18s; }
+  .nav-toggle-bars::before { top: -6px; }
+  .nav-toggle-bars::after { top: 6px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars > span { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+  .links {
+    order: 5;
+    display: none;
+    flex: 1 1 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 8px;
+    padding: 0 0 4px;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .links.is-open { display: flex; }
+  .links button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 4px 12px 14px;
+    text-align: left;
+    font-size: 16px;
+    font-stretch: normal;
+    border-bottom: 1px dashed var(--line);
+  }
+  .links button:last-child { border-bottom: 0; }
+  /* active page: a marker bar on the left instead of the underline */
+  .links button[aria-current="page"] { font-weight: 800; }
+  .links button[aria-current="page"]::after { left: 0; right: auto; top: 12px; bottom: 12px; width: 4px; height: auto; background: var(--accent); }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .links.is-open { animation: practice-open .18s ease-out; }
+}
+
+/* Readable body text on phones (SCRUM-37): reading copy at 16px. Labels stay smaller. */
+@media (max-width: 767px) {
+  .mission p, .topic p, .role small, .practice .text, .practice-details p { font-size: 16px; }
+  .practice-sources, .topic .risk-citation { font-size: 15px; }
+  .badge p { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
