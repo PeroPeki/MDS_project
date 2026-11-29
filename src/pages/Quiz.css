@@ -76,13 +76,15 @@
 .quiz-answer.is-wrong[data-feedback-phase="0"] { animation: quiz-shake-even 260ms ease; }
 .quiz-answer.is-wrong[data-feedback-phase="1"] { animation: quiz-shake-odd 260ms ease; }
 .quiz-answer:disabled:not(.is-correct) { background: #f7f8f4; color: #657166; box-shadow: none; }
-.quiz-feedback-slot:empty { display: none; }
+/* No display:none on the empty slot: the live region must stay in the accessibility tree to be announced. */
 .quiz-answer-feedback { display: flex; align-items: start; gap: 10px; margin-top: 19px; padding: 15px; border-radius: 12px; animation: quiz-feedback-in 220ms ease-out; }
 .quiz-answer-feedback.is-success { color: #235837; background: #e7f2df; border: 1px solid #cdddbe; }
 .quiz-answer-feedback.is-retry { color: #804231; background: #fcf0e4; border: 1px solid #efd2b9; }
 .quiz-feedback-icon { display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #ffffffa3; font-size: 17px; }
 .quiz-answer-feedback strong { display: block; font-size: 13px; }
 .quiz-answer-feedback p { margin: 5px 0 7px; font-size: 12px; line-height: 1.7; }
+.quiz-feedback-source { margin: 0 0 7px; font-size: 12px; }
+.quiz-feedback-source .reference-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .quiz-answer-feedback small { display: block; font-size: 11px; line-height: 1.6; }
 .quiz-xp-pop { position: absolute; top: -15px; right: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; min-width: 96px; padding: 10px 16px; border: 1px solid #f5d89c; border-radius: 13px; color: #594219; background: linear-gradient(125deg, #fff1b7, #ffda85); box-shadow: 0 7px 24px #76591b25; font-size: 20px; font-weight: 800; transform: rotate(3deg); animation: quiz-xp-reward 1.8s ease-out both; pointer-events: none; }
 .quiz-xp-pop small { flex-basis: 100%; text-align: center; font-size: 10px; font-weight: 600; }
