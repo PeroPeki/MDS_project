@@ -1,15 +1,11 @@
 import { QUIZ_XP_BY_ATTEMPT } from '../../data.js';
-import { REFERENCES_BY_ID } from '../../references.js';
 import Icon from '../Icon.jsx';
-import ReferenceLink from '../ReferenceLink.jsx';
 import XPReward from './XPReward.jsx';
 
 export default function QuizGameCard({ question, order, number, total, attempts, answered, selected,
   earnedXp, celebrate, onChoose, headingRef }) {
   const nextXp = QUIZ_XP_BY_ATTEMPT[attempts] ?? 0;
   const wrong = !answered && selected !== undefined;
-  const source = REFERENCES_BY_ID[question.source];
-  const citation = source && <p className="quiz-feedback-source">Source: <ReferenceLink reference={source} /></p>;
   return (
     <article className="quiz-game-card" aria-labelledby="quiz-question">
       <div className="quiz-card-topline">
@@ -42,13 +38,13 @@ export default function QuizGameCard({ question, order, number, total, attempts,
           <div className="quiz-answer-feedback is-success">
             <span className="quiz-feedback-icon" aria-hidden="true"><Icon name="check" /></span>
             <div><strong>Correct! +{earnedXp} XP{earnedXp === 0 ? ' — Keep learning!' : ' earned.'}</strong>
-              <p>{question.why}</p>{citation}<small>Question completed. Your XP is saved; revisiting won’t award it again.</small></div>
+              <p>{question.why}</p><small>Question completed. Your XP is saved; revisiting won’t award it again.</small></div>
           </div>
         )}
         {wrong && (
           <div className="quiz-answer-feedback is-retry" key={attempts}>
             <span className="quiz-feedback-icon" aria-hidden="true">↻</span>
-            <div><strong>Not quite. You’ve got another shot.</strong><p>{question.hints?.[selected] ?? 'That answer was incorrect. Take another look and try again.'}</p>{citation}
+            <div><strong>Not quite. You’ve got another shot.</strong><p>{question.hints?.[selected] ?? 'That answer was incorrect. Take another look and try again.'}</p>
               <small>{attempts} {attempts === 1 ? 'attempt' : 'attempts'} made · {nextXp > 0 ? `${nextXp} XP available on your next correct answer.` : 'You can still complete this question and earn your badge.'}</small></div>
           </div>
         )}
