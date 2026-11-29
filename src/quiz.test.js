@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { QUESTIONS, MISSIONS, MAX_XP } from './data.js';
 import { shuffle, createQuizChallenge, restoreQuizChallenge } from './quiz.js';
 import { derive, emptyProgress, recordQuizAnswer } from './progress.js';
+import { REFERENCES_BY_ID } from './references.js';
 
 const ids = QUESTIONS.map((q) => q.id);
 const sorted = (items) => [...items].sort();
@@ -27,6 +28,17 @@ test('the question bank has ten unique IDs, valid answers and educational explan
   assert.equal(MISSIONS[2].xp, 100);
   assert.ok(MISSIONS[2].desc.includes('10'));
   assert.equal(MAX_XP, 140);
+});
+
+test('every question cites an approved source and explains each wrong answer', () => {
+  for (const q of QUESTIONS) {
+    assert.ok(REFERENCES_BY_ID[q.source], `${q.id} cites an unknown source`);
+    assert.equal(q.hints.length, q.a.length, `${q.id} needs one hint slot per answer`);
+    q.hints.forEach((hint, i) => {
+      if (i === q.correct) assert.equal(hint, null, `${q.id} should not hint the correct answer`);
+      else assert.ok(typeof hint === 'string' && hint.length > 20, `${q.id} answer ${i} needs an explanation`);
+    });
+  }
 });
 
 test('Fisher-Yates swaps from the end without mutating the input', () => {

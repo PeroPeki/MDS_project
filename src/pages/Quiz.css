@@ -55,7 +55,6 @@
 .quiz-answer:disabled:not(.is-correct) { opacity: .6; }
 
 /* feedback: a sticky note under the answers */
-.quiz-feedback-slot:empty { display: none; }
 .quiz-answer-feedback { display: flex; align-items: start; gap: 12px; margin-top: 20px; padding: 14px 18px; color: var(--ink); transform: rotate(-.4deg); box-shadow: 2px 4px 0 rgba(0, 0, 0, .1); animation: quiz-feedback-in .22s ease-out; }
 .quiz-answer-feedback.is-success { background: var(--note-green); }
 .quiz-answer-feedback.is-retry { background: var(--note-pink); }

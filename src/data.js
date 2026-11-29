@@ -99,6 +99,12 @@ export const QUESTIONS = [
     a: ['Building a video game for the team', 'Using game design elements in non-game contexts', 'Playing games during sprint breaks'],
     correct: 1,
     why: 'Gamification applies game-design elements to activities that are not games.',
+    source: 'deterding-2011',
+    hints: [
+      'Gamification is not about building a full game. It borrows game elements, like points or badges, for activities that are not games.',
+      null,
+      'Playing games during breaks is a team activity, not gamification. Gamification adds game elements to the work itself.',
+    ],
   },
   {
     id: LEGACY_QUESTION_IDS[1],
@@ -106,6 +112,12 @@ export const QUESTIONS = [
     a: ['Planning Poker', 'A personal leaderboard', 'Randomly assigning points'],
     correct: 0,
     why: 'Planning Poker uses estimation cards and discussion to compare effort and uncertainty.',
+    source: 'grenning-2002',
+    hints: [
+      null,
+      'A personal leaderboard ranks people. It does not help the team compare the effort of a story.',
+      'Random points tell the team nothing about effort or uncertainty. Estimates should come from team discussion.',
+    ],
   },
   {
     id: LEGACY_QUESTION_IDS[2],
@@ -113,6 +125,12 @@ export const QUESTIONS = [
     a: ['Better visibility of progress', 'Unhealthy competition between teammates', 'More opportunities for feedback'],
     correct: 1,
     why: 'Individual competition can distract from Scrum’s emphasis on teamwork.',
+    source: 'hanus-fox-2015',
+    hints: [
+      'Visible progress is usually a benefit of gamification, not a risk.',
+      null,
+      'More chances for feedback are a benefit. The risk lies in how rewards and comparisons affect people.',
+    ],
   },
   {
     id: 'scrum-fundamentals',
@@ -120,6 +138,12 @@ export const QUESTIONS = [
     a: ['By fixing every requirement before work begins', 'By relying on one final review at the end of the project', 'By making work transparent, inspecting results and adapting regularly'],
     correct: 2,
     why: 'Scrum uses transparency, inspection and adaptation so teams can make decisions based on what they observe.',
+    source: 'scrum-guide-2020',
+    hints: [
+      'Scrum expects requirements to change. Fixing everything up front leaves no room to adapt.',
+      'One final review comes too late to change course. Scrum inspects work in every Sprint.',
+      null,
+    ],
   },
   {
     id: 'sprint-planning',
@@ -127,6 +151,12 @@ export const QUESTIONS = [
     a: ['A Sprint Goal, selected work and a plan for delivering it', 'A ranking of individual team members', 'A fixed plan for every future Sprint'],
     correct: 0,
     why: 'Sprint Planning explores why the Sprint is valuable, what can be done and how the selected work will be delivered.',
+    source: 'scrum-guide-2020',
+    hints: [
+      null,
+      'Sprint Planning is about the work, not about ranking people. Scrum focuses on the team as a whole.',
+      'Sprint Planning covers only the upcoming Sprint. Future Sprints are planned when they start.',
+    ],
   },
   {
     id: 'agile-values',
@@ -134,6 +164,13 @@ export const QUESTIONS = [
     a: ['Reject the feedback because a plan already exists', 'Discuss the feedback and adapt the plan to improve value', 'Accept the change without discussing its impact', 'Stop planning altogether'],
     correct: 1,
     why: 'Agile values responding to change while still recognizing the value of planning. Collaboration helps the team understand the impact.',
+    source: 'schwaber-2004',
+    hints: [
+      'Agile values responding to change over following a plan, so rejecting useful feedback goes against it.',
+      null,
+      'Accepting a change without discussing it ignores its impact. Agile adapts through collaboration, not blind acceptance.',
+      'Agile still values planning. Plans are adapted, not abandoned.',
+    ],
   },
   {
     id: 'sprint-retrospective',
@@ -141,6 +178,12 @@ export const QUESTIONS = [
     a: ['Assign blame for work that was not finished', 'Demonstrate the product to customers', 'Inspect how the team worked and identify improvements'],
     correct: 2,
     why: 'The Retrospective helps the Scrum Team improve quality and effectiveness by inspecting its interactions, processes and tools.',
+    source: 'scrum-guide-2020',
+    hints: [
+      'The Retrospective is about improving how the team works, not about blaming anyone.',
+      'Showing the product to stakeholders happens in the Sprint Review, not the Retrospective.',
+      null,
+    ],
   },
   {
     id: 'product-owner',
@@ -148,6 +191,12 @@ export const QUESTIONS = [
     a: ['Maximizing product value and ensuring effective Product Backlog management', 'Assigning every daily task to a developer', 'Deciding how developers implement each feature'],
     correct: 0,
     why: 'The Product Owner is accountable for product value and effective Product Backlog management, including ordering its items.',
+    source: 'scrum-guide-2020',
+    hints: [
+      null,
+      'Developers organise their own daily work. The Product Owner does not assign tasks.',
+      'Developers decide how to build the work. The Product Owner decides what is most valuable.',
+    ],
   },
   {
     id: 'scrum-master',
@@ -155,6 +204,12 @@ export const QUESTIONS = [
     a: ['By acting as the boss who assigns all work', 'By coaching Scrum practices and helping remove impediments', 'By taking over the Product Owner’s backlog decisions'],
     correct: 1,
     why: 'The Scrum Master helps establish Scrum and improves team effectiveness through coaching, support and removal of impediments.',
+    source: 'scrum-guide-2020',
+    hints: [
+      'The Scrum Master is not a manager who assigns work. The team organises itself.',
+      null,
+      'Backlog decisions belong to the Product Owner. The Scrum Master supports, not replaces, them.',
+    ],
   },
   {
     id: 'team-collaboration',
@@ -162,6 +217,13 @@ export const QUESTIONS = [
     a: ['Keep useful knowledge private to protect your ranking', 'Ignore the problem because your own tasks are finished', 'Wait until the end of the Sprint to mention it', 'Share knowledge and work together to remove the blocker'],
     correct: 3,
     why: 'Supporting teammates and sharing knowledge helps the team work toward its shared Sprint Goal rather than individual scores.',
+    source: 'scrum-guide-2020',
+    hints: [
+      'Hiding knowledge to protect a ranking harms the team. The Sprint Goal is shared by everyone.',
+      'The Sprint Goal belongs to the whole team, so a blocked teammate is everyone’s problem.',
+      'Waiting until the end of the Sprint wastes time. Problems should be raised and solved early.',
+      null,
+    ],
   },
 ];
 

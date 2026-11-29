@@ -44,7 +44,7 @@ export default function QuizGameCard({ question, order, number, total, attempts,
         {wrong && (
           <div className="quiz-answer-feedback is-retry" key={attempts}>
             <span className="quiz-feedback-icon" aria-hidden="true">↻</span>
-            <div><strong>Not quite. You’ve got another shot.</strong><p>That answer was incorrect. Take another look and try again.</p>
+            <div><strong>Not quite. You’ve got another shot.</strong><p>{question.hints?.[selected] ?? 'That answer was incorrect. Take another look and try again.'}</p>
               <small>{attempts} {attempts === 1 ? 'attempt' : 'attempts'} made · {nextXp > 0 ? `${nextXp} XP available on your next correct answer.` : 'You can still complete this question and earn your badge.'}</small></div>
           </div>
         )}
