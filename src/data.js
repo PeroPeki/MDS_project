@@ -237,7 +237,7 @@ export const MISSIONS = [
 export const BADGES = [
   { name: 'First Step', text: 'Read about gamification.', icon: 'flag' },
   { name: 'Explorer', text: 'Explore all four practice cards.', icon: 'compass' },
-  { name: 'Quiz Master', text: 'Answer all quiz questions correctly.', icon: 'cap' },
+  { name: 'Quiz Master', text: 'Complete the quiz.', icon: 'cap' },
   { name: 'Critical Thinker', text: 'Read the risks section.', icon: 'bulb' },
 ];
 
