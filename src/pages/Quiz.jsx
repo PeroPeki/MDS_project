@@ -55,7 +55,7 @@ export default function Quiz() {
 
   if (!challenge || !q) {
     return <section id="quiz" className="quiz-game quiz-loading" aria-labelledby="quiz-title">
-      <span className="quiz-kicker">Mission 03</span><h1 id="quiz-title">Quiz Challenge</h1><p role="status">Getting your challenge ready…</p>
+      <span className="eyebrow">Mission 3</span><h1 id="quiz-title" className="page-title">Quiz Challenge</h1><p role="status">Getting your challenge ready…</p>
     </section>;
   }
 
@@ -71,16 +71,11 @@ export default function Quiz() {
 
   return (
     <section id="quiz" className="quiz-game" aria-labelledby="quiz-title">
-      <div className="quiz-topbar">
-        <button type="button" className="quiz-back" onClick={() => go('missions')}><span aria-hidden="true">←</span> All missions</button>
-        <span className="quiz-saved"><span aria-hidden="true" /> Your progress travels with you</span>
-      </div>
+      <button type="button" className="quiz-back" onClick={() => go('missions')}><span aria-hidden="true">←</span> All missions</button>
       <header className="quiz-hero">
-        <div><span className="quiz-kicker">Mission 03 · Play. Learn. Level up.</span><h1 id="quiz-title">Quiz Challenge<span>.</span></h1>
-          <p>Big ideas. Small challenges. Let’s put your Agile instincts to the test.</p>
-          <div className="quiz-hero-tags"><span><Icon name="target" /> {QUESTIONS.length} challenges</span><span><Icon name="star" /> Up to {d.quizMaxXp} XP</span><span><Icon name="cap" /> Quiz Master badge</span></div>
-        </div>
-        <div className="quiz-hero-art" aria-hidden="true"><span className="quiz-orbit" /><span className="quiz-art-icon"><Icon name="bulb" /></span><i>✦</i><b>+XP</b></div>
+        <span className="eyebrow">Mission 3</span>
+        <h1 id="quiz-title" className="page-title">Quiz Challenge</h1>
+        <p className="sub">{QUESTIONS.length} questions on Scrum and gamification. Answer all of them correctly to earn the Quiz Master badge.</p>
       </header>
       <QuizProgress completed={d.quizCorrectCount} total={QUESTIONS.length} xp={d.quizXp} maxXp={d.quizMaxXp} totalXp={d.xp} />
       <div className="quiz-play-layout">
@@ -95,27 +90,27 @@ export default function Quiz() {
           <div className="quiz-navigation">
             <button type="button" className="quiz-button is-ghost" disabled={index === 0} onClick={() => moveTo(challenge.questionOrder[index - 1])}><span aria-hidden="true">←</span> Previous</button>
             <button type="button" ref={nextRef} className={`quiz-button is-primary ${answered ? 'is-ready' : ''}`} disabled={finishBlocked} onClick={advance}>
-              {complete ? 'See your results' : finishBlocked ? 'Answer to finish' : last ? 'Find next question' : 'Next challenge'} <span aria-hidden="true">→</span>
+              {complete ? 'See your results' : finishBlocked ? 'Answer to finish' : last ? 'Find next question' : 'Next question'} <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p className="quiz-navigation-note">Your pace. Your path. Use the challenge map to revisit any question.</p>
+          <p className="quiz-navigation-note">Use the question map to jump to any question.</p>
         </div>
         <aside className="quiz-sidebar" aria-label="Challenge guide">
-          <div className="quiz-map-panel"><span className="quiz-label">Your challenge map</span><h2>Every step counts.</h2>
+          <div className="quiz-map-panel"><h2>Questions</h2>
             <nav className="quiz-map" aria-label="Quiz questions">
               {challenge.questionOrder.map((questionId, position) => {
                 const done = progress.correct.includes(questionId);
                 return <button type="button" key={questionId} className={`quiz-map-step ${done ? 'is-done' : ''} ${id === questionId ? 'is-current' : ''}`}
                   aria-label={`Question ${position + 1}, ${done ? 'completed' : 'not completed'}`} aria-current={id === questionId ? 'step' : undefined}
-                  onClick={() => moveTo(questionId)}><span>{String(position + 1).padStart(2, '0')}</span>{done && <Icon name="check" />}</button>;
+                  onClick={() => moveTo(questionId)}><span>{position + 1}</span>{done && <Icon name="check" />}</button>;
               })}
             </nav>
-            <div className="quiz-map-key"><span><i /> To explore</span><span><i /> Completed</span></div>
+            <div className="quiz-map-key"><span><i /> Open</span><span><i /> Answered</span></div>
           </div>
-          <div className="quiz-rewards-panel"><span className="quiz-label">The XP playbook</span><h2>Think it through.<br />Make it count.</h2>
+          <div className="quiz-rewards-panel"><h2>XP per question</h2>
             {[...QUIZ_XP_BY_ATTEMPT, 0].map((xp, attempt) => <div key={attempt} className={`quiz-reward-tier ${!answered && Math.min(attempts, 2) === attempt ? 'is-active' : ''}`}>
               <span>{attempt === 2 ? '3rd attempt onward' : `${attempt === 0 ? '1st' : '2nd'} attempt`}</span><strong>+{xp} <small>XP</small></strong></div>)}
-            <p><Icon name="bulb" /> Zero XP still means progress. Get every answer right to complete the mission.</p>
+            <p>Every question still counts towards the mission, even for 0 XP.</p>
           </div>
         </aside>
       </div>

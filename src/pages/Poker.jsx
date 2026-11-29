@@ -8,7 +8,6 @@ import PokerVictory from '../components/poker/PokerVictory.jsx';
 import './Poker.css';
 
 const estimateLabel = (estimate) => estimate === '?' ? 'Not sure (?)' : estimate + ' story points';
-const ROUND_THEMES = ['A familiar change', 'Connect the pieces', 'Navigate the unknown'];
 const FACTORS = [{ key: 'complexity', label: 'Complexity', icon: 'code' },
   { key: 'uncertainty', label: 'Uncertainty', icon: 'compass' }, { key: 'effort', label: 'Effort', icon: 'chart' }];
 
@@ -122,14 +121,11 @@ export default function Poker() {
 
   return (
     <section id="poker" className="page active poker-exercise poker-game" aria-labelledby="poker-title">
-      <div className="poker-topbar">
-        <span className="poker-room-brand"><span aria-hidden="true">♦</span> SPRINT QUEST <i>/</i> THE ESTIMATION ROOM</span>
-        <span className="poker-session"><span /> Solo practice · 3 rounds</span>
-      </div>
       <header className="poker-hero">
-        <div><span className="poker-kicker">A SMALL DECK. A BIGGER PERSPECTIVE.</span>
-          <h1 id="poker-title">Planning <em>Poker.</em></h1>
-          <p>Play your instinct. Reveal the possibilities.<br />Discover why the conversation matters more than the number.</p>
+        <div>
+          <span className="eyebrow">Solo practice · 3 user stories</span>
+          <h1 id="poker-title" className="page-title">Planning Poker</h1>
+          <p className="sub">Pick a card for each story, flip it, then compare it with how a team might size the same work.</p>
         </div>
         <InsightStars count={insightStars} />
       </header>
@@ -139,79 +135,74 @@ export default function Poker() {
         focusTarget.current = 'story'; setShowVictory(false); setRecentStar(null);
       }} /> : <>
         <div className="poker-progress">
-          <div className="poker-progress-caption"><span>YOUR LEARNING HAND</span><span>{insightStars} / 3 rounds explored</span></div>
-          <div className="poker-progress-track" role="progressbar" aria-label="Planning Poker exercise progress"
+          <div className="poker-steps" role="group" aria-label="Choose a round">
+            {POKER_SCENARIOS.map((story, index) => {
+              const explored = exercise.revealed.includes(story.id);
+              return (
+                <button type="button" key={story.id} aria-current={index === exercise.currentIndex ? 'step' : undefined}
+                  onClick={() => navigate(index)} className={explored ? 'is-explored' : ''}>
+                  <span className="poker-step-number" aria-hidden="true">{explored ? <Icon name="check" /> : index + 1}</span>
+                  <span><small>Story {index + 1}{explored && <span className="poker-step-theme"> · explored</span>}</small>{story.title}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="poker-progress-track bar" role="progressbar" aria-label="Planning Poker exercise progress"
             aria-valuemin={0} aria-valuemax={3} aria-valuenow={insightStars}
             aria-valuetext={insightStars + ' of 3 rounds explored'}>
             <span style={{ width: insightStars / 3 * 100 + '%' }} />
-          </div>
-          <div className="poker-steps" role="group" aria-label="Choose a round">
-            {POKER_SCENARIOS.map((story, index) => (
-              <button type="button" key={story.id} aria-current={index === exercise.currentIndex ? 'step' : undefined}
-                onClick={() => navigate(index)} className={exercise.revealed.includes(story.id) ? 'is-explored' : ''}>
-                <span className="poker-step-number" aria-hidden="true">{exercise.revealed.includes(story.id) ? <Icon name="check" /> : '0' + (index + 1)}</span>
-                <span><small>ROUND 0{index + 1}<span className="poker-step-theme"> · {exercise.revealed.includes(story.id) ? 'EXPLORED' : ROUND_THEMES[index]}</span></small>{story.title}</span>
-                {index === exercise.currentIndex && <span className="poker-round-dot" aria-hidden="true" />}
-              </button>
-            ))}
           </div>
         </div>
 
         <div className="poker-round-layout" key={scenario.id}>
           <aside className="poker-story">
-            <span className="poker-kicker">THE STORY · ROUND 0{exercise.currentIndex + 1}</span>
-            <span className="poker-story-symbol" aria-hidden="true"><Icon name={['code', 'compass', 'chart'][exercise.currentIndex]} /></span>
+            <span className="poker-story-tag">User story {exercise.currentIndex + 1}</span>
             <h2 id="poker-story-title" tabIndex={-1} ref={storyHeading}>{scenario.title}</h2>
             <p className="poker-user-story">{scenario.story}</p>
             <details className="poker-scope" open={expanded[scenario.id + '.scope'] ?? false}
               onToggle={(event) => rememberExpansion(scenario.id + '.scope', event)}>
               <summary>What is in scope? <span aria-hidden="true">+</span></summary><p>{scenario.scope}</p>
             </details>
-            <div className="poker-story-note"><Icon name="bulb" /><p>Think relative effort, complexity and uncertainty. Points are not hours.</p></div>
-            <div className="poker-round-marker"><span>0{exercise.currentIndex + 1}</span> / 03 <span>{ROUND_THEMES[exercise.currentIndex]}</span></div>
+            <p className="poker-story-note">Size it against the other stories: effort, complexity and uncertainty. Points are not hours.</p>
           </aside>
 
           <div className="poker-play-area">
             <div className={'poker-table' + (revealed ? ' is-revealed' : '')} aria-label="Estimation table">
-              <span className="poker-table-stamp" aria-hidden="true">SPRINT QUEST <span>♦</span> EST. 2026</span>
               <div className="poker-table-cards">
                 <div className="poker-seat poker-player-seat">
-                  <span className="poker-seat-label">YOUR ESTIMATE</span>
+                  <span className="poker-seat-label">You</span>
                   <div className="poker-card-space">
-                    {selected === null ? <span className="poker-empty-card" aria-hidden="true"><span>+</span>YOUR CARD</span>
+                    {selected === null ? <span className="poker-empty-card" aria-hidden="true">?</span>
                       : <PlayingCard key={String(selected)} value={selected} faceUp={revealed} className="poker-selected-card" />}
                   </div>
-                  <span className="poker-seat-caption">{selected === null ? 'Choose from your hand' : estimateLabel(selected)}</span>
+                  <span className="poker-seat-caption">{selected === null ? 'No card yet' : estimateLabel(selected)}</span>
                 </div>
-                <span className="poker-table-diamond" aria-hidden="true">✧</span>
                 <div className="poker-seat poker-guide-seat">
-                  <span className="poker-seat-label">DISCUSSION GUIDE</span>
+                  <span className="poker-seat-label">Discussion guide</span>
                   <div className="poker-card-space"><PlayingCard value={revealed ? scenario.suggestedEstimate : null} faceUp={revealed} /></div>
-                  <span className="poker-seat-caption">{revealed ? 'A starting point, not an answer' : 'A different perspective awaits'}</span>
+                  <span className="poker-seat-caption">{revealed ? 'A starting point, not the answer' : 'Face down until you flip'}</span>
                 </div>
               </div>
-              <span className="poker-table-motto">DIFFERENT CARDS. SHARED UNDERSTANDING.</span>
-              {isCounting && <div className="poker-countdown" aria-hidden="true"><small>READY TO REVEAL?</small><strong key={countdown}>{countdown}</strong><span>A little suspense. A new perspective.</span></div>}
-              {recentStar === scenario.id && <div className="poker-star-pop" aria-hidden="true"><Icon name="star" /> +1 Insight Star <small>Curiosity looks good on you.</small></div>}
+              {isCounting && <div className="poker-countdown" aria-hidden="true"><small>Flipping in</small><strong key={countdown}>{countdown}</strong></div>}
+              {recentStar === scenario.id && <div className="poker-star-pop" aria-hidden="true"><Icon name="star" /> +1 Insight Star</div>}
             </div>
 
             <div className="poker-hand">
-              <div className="poker-hand-heading"><h3 id="estimate-title">Your hand</h3><span id="estimate-help">{revealed ? 'Round explored. Your card is saved.' : isCounting ? 'Cards on the table…' : 'Choose a card. Trust your reasoning.'}</span></div>
+              <div className="poker-hand-heading"><h3 id="estimate-title">Your cards</h3><span id="estimate-help">{revealed ? 'Story explored. Your card is saved.' : isCounting ? 'Flipping…' : 'Pick one. Play ? if the story is unclear.'}</span></div>
               <div className="poker-hand-cards" role="group" aria-labelledby="estimate-title" aria-describedby="estimate-help poker-input-error">
                 {ESTIMATES.map((estimate, index) => <button type="button" key={estimate}
                   className={'poker-hand-card' + (selected === estimate ? ' is-selected' : '')}
                   style={{ '--deal-order': index }} ref={index === 0 ? firstEstimate : undefined}
                   aria-pressed={selected === estimate} aria-label={estimateLabel(estimate)} disabled={revealed || isCounting}
                   onClick={() => { setError(''); dispatch({ type: 'select', estimate }); }}>
-                  <PlayingCard value={estimate} /><span className="poker-card-state">{selected === estimate ? 'In play' : estimate === '?' ? 'Unsure' : 'Select'}</span>
+                  <PlayingCard value={estimate} />
                 </button>)}
               </div>
               <p id="poker-input-error" className="poker-error" role="alert">{error}</p>
               <div className="poker-reveal-row">
-                <span><Icon name="users" /> No right or wrong cards.<br /><small>Just better questions.</small></span>
-                {isCounting ? <button type="button" className="poker-button is-gold poker-skip" onClick={finishReveal}>Skip animation <span aria-hidden="true">→</span></button>
+                {isCounting ? <button type="button" className="poker-button is-outline poker-skip" onClick={finishReveal}>Skip animation <span aria-hidden="true">→</span></button>
                   : <button type="button" className="poker-button is-gold poker-reveal" onClick={submit} disabled={revealed}>
-                    <Icon name={revealed ? 'check' : 'compass'} />{revealed ? 'Round explored' : 'Reveal Cards'}<span aria-hidden="true">↗</span>
+                    {revealed ? <><Icon name="check" /> Cards flipped</> : 'Flip the cards'}
                   </button>}
               </div>
             </div>
@@ -219,32 +210,32 @@ export default function Poker() {
         </div>
 
         {revealed && <section className="poker-feedback" aria-labelledby="poker-feedback-title">
-          <div className="poker-feedback-heading"><span className="poker-kicker">THE REAL WIN IS THE REASONING</span>
-            <h2 id="poker-feedback-title" tabIndex={-1} ref={feedbackHeading}>Let’s talk about <em>the why.</em></h2>
+          <div className="poker-feedback-heading">
+            <h2 id="poker-feedback-title" tabIndex={-1} ref={feedbackHeading}>Why {scenario.suggestedEstimate} points?</h2>
             <p>Suggested discussion estimate: <strong>{scenario.suggestedEstimate} points</strong>. {scenario.rationale}</p>
             {selected === '?' && <p className="poker-unsure-note">Asking for clarity is useful. Explore these assumptions before choosing points with your team.</p>}
           </div>
           <div className="poker-factors">
-            {FACTORS.map((factor, index) => <details key={scenario.id + factor.key} className="poker-factor" style={{ '--factor-order': index }}
+            {FACTORS.map((factor, index) => <details key={scenario.id + factor.key} className={'poker-factor c' + index} style={{ '--factor-order': index }}
               open={expanded[scenario.id + '.' + factor.key] ?? false}
               onToggle={(event) => rememberExpansion(scenario.id + '.' + factor.key, event)}>
               <summary><span><Icon name={factor.icon} />{factor.label}</span><span className="poker-factor-toggle" aria-hidden="true">+</span></summary>
               <div className="poker-factor-content"><p>{scenario[factor.key]}</p></div>
             </details>)}
           </div>
-          <p className="poker-reflection"><Icon name="users" /><span><strong>BRING IT TO THE TEAM</strong>{scenario.discussion}</span></p>
+          <div className="poker-reflection"><strong>Ask your team</strong><p>{scenario.discussion}</p></div>
         </section>}
 
         <div className="poker-controls">
           <button type="button" className="poker-button is-outline poker-previous" disabled={exercise.currentIndex === 0}
-            onClick={() => navigate(exercise.currentIndex - 1)}><span aria-hidden="true">←</span> Previous round</button>
-          <span className="poker-round-position">ROUND 0{exercise.currentIndex + 1} <span>/ 03</span></span>
-          {pokerPro ? <button type="button" className="poker-button is-gold poker-results" onClick={() => { cancelReveal(); setShowVictory(true); }}>View results <Icon name="trophy" /></button>
+            onClick={() => navigate(exercise.currentIndex - 1)}><span aria-hidden="true">←</span> Previous story</button>
+          <span className="poker-round-position">Story {exercise.currentIndex + 1} of 3</span>
+          {pokerPro ? <button type="button" className="poker-button is-gold poker-results" onClick={() => { cancelReveal(); setShowVictory(true); }}>See results <Icon name="trophy" /></button>
             : <button type="button" className="poker-button is-outline poker-next" disabled={exercise.currentIndex === POKER_SCENARIOS.length - 1}
-              onClick={() => navigate(exercise.currentIndex + 1)}>Next round <span aria-hidden="true">→</span></button>}
+              onClick={() => navigate(exercise.currentIndex + 1)}>Next story <span aria-hidden="true">→</span></button>}
         </div>
-        <div className="poker-bottom-note"><p><Icon name="bulb" /> Story points are relative estimates, not objectively correct answers. Explore every round to collect all three Insight Stars.</p>
-          <button type="button" className="poker-text-button poker-restart" onClick={restart}>Restart exercise ↻</button>
+        <div className="poker-bottom-note"><p>You earn a star for each story you flip, whichever card you play.</p>
+          <button type="button" className="poker-text-button poker-restart" onClick={restart}>Restart exercise</button>
         </div>
       </>}
     </section>
