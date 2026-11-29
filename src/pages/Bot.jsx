@@ -11,7 +11,7 @@ export default function Bot() {
           <span className="hand">Ask. Explore. Reflect.</span>
           <h2 id="bot-guide-title" className="card-title">Start a conversation</h2>
           <ol className="bot-steps">
-            <li>Open the floating chat widget in the bottom-right corner of any page.</li>
+            <li>Open the floating chat widget in the bottom-left corner of any page.</li>
             <li>Type a question, or copy one of the suggestions into the chat.</li>
             <li>Ask a follow-up for an example you can try with your team.</li>
           </ol>
