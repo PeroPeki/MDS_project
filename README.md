@@ -1,10 +1,19 @@
 # Sprint Quest 🏆
 
-An interactive learning website about **gamification in Scrum**, built as a university project for *Agile Methodologies*.
+An interactive learning website about **gamification in Scrum**, built as a university group project for the course *Metodologias de Desenvolvimento de Software* (ISEC, Coimbra).
 
-Users complete four learning missions, earn XP, level up, unlock badges, practise **Planning Poker** and ask questions to **Agile Bot** (powered by the official BOTSchool webchat).
+Users complete four learning missions, earn XP, level up, unlock badges, practise **Planning Poker** and ask questions to **Agile Bot** (powered by the official [BOTSchool](https://www.botschool.ai/) webchat).
 
-**Live site:** https://erasmuspr.netlify.app
+- **Live site:** https://erasmuspr.netlify.app
+- **Agile Bot:** https://erasmuspr.netlify.app/#bot (the chat button appears in the bottom corner of the live site)
+
+## Tech stack
+
+- **React 19** and **Vite 6**, plain JavaScript (no TypeScript). React is the only runtime dependency.
+- **Hash-based routing** (`/#missions`, `/#quiz`) and **`localStorage`** for saved progress. There is no backend and no account.
+- **Tests:** Node.js built-in test runner (`node --test`) for unit and integration tests, plus optional browser checks that drive headless Chrome.
+- **Chatbot:** [BOTSchool](https://www.botschool.ai/) webchat widget with an external Knowledge Base.
+- **Hosting:** Netlify (production from `main`, a deploy preview for every Pull Request).
 
 ## Features
 
@@ -58,7 +67,7 @@ MDS_project/
 Use Node 22, the version Netlify builds with. The browser checks need Node 22 or newer.
 
 ```bash
-npm install
+npm install        # or npm ci for a clean install from package-lock.json
 npm run dev        # http://localhost:5173
 npm run build      # production build into dist/
 npm run preview    # serve the build locally
@@ -124,6 +133,13 @@ See [docs/sprint3/scrum-37-summary.md](docs/sprint3/scrum-37-summary.md) for det
 
 See [the integration QA record](docs/SCRUM-23-agile-bot-qa.md) for results and acceptance criteria.
 
+## Scrum process
+
+- The project was developed in **three sprints** with Scrum. The team kept its Product Backlog and sprint boards in **Jira** (project key `SCRUM`).
+- Every change starts from a Jira ticket. Branches, commits and Pull Requests carry the ticket key, for example the branch `SCRUM-38-quiz-improvements` or the PR "SCRUM-15 Implement Planning Poker exercise".
+- All work reaches `main` only through reviewed Pull Requests. The [PR template](.github/pull_request_template.md) holds the team's Definition of Done.
+- Sprint 3 work is documented in [docs/sprint3/](docs/sprint3/).
+
 ## Team workflow
 
 1. **Never commit directly to `main`.** `main` is what Netlify deploys.
@@ -157,21 +173,21 @@ git checkout -b SCRUM-<key>-my-story
 ## Documentation
 
 - [docs/SCRUM-23-agile-bot-qa.md](docs/SCRUM-23-agile-bot-qa.md): Agile Bot integration QA record.
-- [docs/sprint3/](docs/sprint3/): Sprint 3 drafts:
-  - final report outline;
-  - Review and Retrospective templates;
-  - SCRUM-37 summary and manual test checklist;
-  - PR description.
+- [docs/sprint3/scrum-37-summary.md](docs/sprint3/scrum-37-summary.md): SCRUM-37 mobile and accessibility work, and how it was checked.
+- [docs/sprint3/scrum-37-manual-test-checklist.md](docs/sprint3/scrum-37-manual-test-checklist.md): SCRUM-37 manual test checklist (working draft).
+- [docs/sprint3/pr-description.md](docs/sprint3/pr-description.md): description of Pull Request #12 (SCRUM-37 and SCRUM-40).
+
+The final project report is submitted separately and is not part of this repository.
 
 ## Team
 
 | Role | Member |
 |------|--------|
-| Product Owner | Member 1 |
-| Scrum Master | Member 2 |
-| Frontend Developer | Member 3 |
-| Gamification Developer | Member 4 |
-| Research & QA | Member 5 |
+| Product Owner | Jakub Černý |
+| Scrum Master | Petar Car |
+| Frontend Developer | Karlo Vlašić |
+| Gamification Developer | Alesia Lobont |
+| Research & QA | Alexia Ilia |
 
 ## References
 
@@ -180,6 +196,10 @@ The site lists all eleven references on its **Sources & references** page (`/#so
 - Deterding, S., Dixon, D., Khaled, R., & Nacke, L. (2011). *From game design elements to gamefulness: defining "gamification".*
 - Hamari, J., Koivisto, J., & Sarsa, H. (2014). *Does gamification work? A literature review of empirical studies on gamification.*
 
+## License
+
+Released under the [MIT License](LICENSE).
+
 ---
 
-Project - Erasmus course *Metodologias de Desenvolvimento de Software*.
+Group project for the course *Metodologias de Desenvolvimento de Software*, ISEC, Polytechnic Institute of Coimbra (Erasmus).
