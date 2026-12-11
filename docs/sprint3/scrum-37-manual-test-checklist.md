@@ -1,5 +1,7 @@
 # SCRUM-37 manual test checklist
 
+**Status: Working draft.** The boxes below were not ticked in a recorded manual run. The automated checks that cover the same points (headless Chrome at 320, 375, 768, 1024 and 1280px, menu and keyboard tests) are described in [scrum-37-summary.md](scrum-37-summary.md).
+
 Use Chrome DevTools (F12, then the phone icon for device mode). Run every row once with touch emulation on (device "iPhone SE") and once with it off ("Responsive", width typed in by hand). Reset progress first (Dashboard, "Reset saved progress").
 
 ## Every page at every width
@@ -61,14 +63,14 @@ Put the mouse away.
 - [ ] Open the Netlify deploy preview (not localhost) in an incognito window.
 - [ ] DevTools, then Lighthouse, then Mode "Navigation", Device "Mobile", Category "Accessibility" only, then "Analyze page load".
 - [ ] Run it on Home, Quiz and Planning Poker. Target: 90 or more on each.
-- [ ] Write the scores into the PR and into the final report (section 9).
+- [ ] Write the scores into the PR and into the final report.
 
 ## Results
 
 | Check | Result | Notes |
 |-------|--------|-------|
-| Pages at 375 / 768 / 1280px | [TODO Petar] | |
-| Keyboard only | [TODO Petar] | |
+| Pages at 375 / 768 / 1280px | Pass (automated) | Headless Chrome, all pages and interactive states, see the summary. Manual run not recorded. |
+| Keyboard only | Pass (automated) | Menu and keyboard tests, see the summary. Manual run not recorded. |
 | Lighthouse Home / Mission 2 / Quiz / Poker | 100 / 100 / 100 / 100 | Mobile, deploy preview of PR #12, 28 November 2026 |
 | Browser console (deploy preview) | No app errors | Only the expected BOTSchool 403, because the preview address is not approved |
-| Real phone (optional) | [TODO Petar] | |
+| Real phone (optional) | Not recorded | |

@@ -1,0 +1,7 @@
+# Maps the different Git identities of one person to a single name and email.
+# Format: Proper Name <proper@email> Commit Name <commit@email>
+Petar Car <petar.car135@gmail.com> Petar <petar.car135@gmail.com>
+Petar Car <petar.car135@gmail.com> PetarC <125896233+PeroPeki@users.noreply.github.com>
+Jakub Černý <cer.kubas@gmail.com> Jakub Cerny <cer.kubas@gmail.com>
+Karlo Vlašić <karlo.vlasic18@gmail.com> Karlo Vlasic <karlo.vlasic18@gmail.com>
+Karlo Vlašić <karlo.vlasic18@gmail.com> karlo kralj <127341785+karloov@users.noreply.github.com>
